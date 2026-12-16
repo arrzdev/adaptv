@@ -46,7 +46,7 @@
     "preview:ios": "node scripts/playground.mjs preview:ios",
     "preview:web": "node scripts/playground.mjs preview:web",
     "smoke:android": "node scripts/native-plugin-smoke.mjs --app playground/apps/frontend",
-    "smoke:webkit": "bash .github/webkit-smoke/smoke.sh",
+    "smoke:webkit": "node scripts/run-bash.mjs .github/webkit-smoke/smoke.sh",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "node node_modules/typescript-7/bin/tsc --noEmit && node node_modules/typescript-7/bin/tsc -p tsconfig.bin.json",
