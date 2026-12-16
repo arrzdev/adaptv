@@ -14,8 +14,12 @@
     "./ports": "./src/ports.ts",
     "./run-dev": "./src/run-dev.ts"
   },
+  "scripts": {
+    "test": "vitest run"
+  },
   "devDependencies": {
     "@types/node": "22.19.17",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
   }
 }
