@@ -95,6 +95,10 @@ export default defineConfig({
     //costs, and a build plugin tested inside a fake browser is tested somewhere it
     //never runs.
     environment: "happy-dom",
+    //node 25+ has a localStorage global of its own (undefined without
+    //--localstorage-file) that shadows happy-dom's; turn it off so the tests
+    //get happy-dom's, on every node from 22 (.nvmrc) up
+    execArgv: ["--no-experimental-webstorage"],
     //unmounts every Testing Library render between tests — see vitest.setup.ts
     setupFiles: ["./vitest.setup.ts"],
     //`.project-zero/` holds a local copy of a real consumer app used to exercise

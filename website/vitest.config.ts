@@ -10,6 +10,10 @@ export default defineConfig({
   },
   test: {
     environment: "happy-dom",
+    //node 25+ has a localStorage global of its own (undefined without
+    //--localstorage-file) that shadows happy-dom's; turn it off so the tests
+    //get happy-dom's, on every node from 22 (.nvmrc) up
+    execArgv: ["--no-experimental-webstorage"],
     include: ["src/**/*.test.{ts,tsx}"],
   },
 })
