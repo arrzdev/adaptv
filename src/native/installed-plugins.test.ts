@@ -32,7 +32,9 @@ afterEach(() => {
 })
 
 function tempDir(): string {
-  const dir = mkdtempSync(path.join(realpathSync(tmpdir()), "adaptv-plugins-"))
+  const dir = mkdtempSync(
+    path.join(realpathSync(tmpdir()), "adaptv-plugins-"),
+  )
   dirs.push(dir)
   return dir
 }

@@ -54,7 +54,9 @@ afterAll(() => {
  * `routes` keeps only those route files beside the root route.
  */
 function stageApp(routes?: (file: string) => boolean): string {
-  const root = mkdtempSync(path.join(realpathSync(tmpdir()), "adaptv-server-boundary-"))
+  const root = mkdtempSync(
+    path.join(realpathSync(tmpdir()), "adaptv-server-boundary-"),
+  )
   roots.push(root)
   cpSync(fixture, root, { recursive: true })
   if (routes) {
@@ -544,7 +546,9 @@ describe("the rules, per fixture (expected: refused, except the control)", () =>
 
   it("fail the server build with one line of their own when its router cannot be loaded", async () => {
     //a server bundle that cannot load in Node, as a deploy preset's may not
-    const dir = mkdtempSync(path.join(realpathSync(tmpdir()), "adaptv-server-boundary-"))
+    const dir = mkdtempSync(
+      path.join(realpathSync(tmpdir()), "adaptv-server-boundary-"),
+    )
     writeFileSync(
       path.join(dir, "server.mjs"),
       'throw new Error("needs a worker runtime")\nexport const getRouter = () => ({})\n',
