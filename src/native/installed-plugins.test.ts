@@ -3,7 +3,13 @@
 // installed-plugins.ts), so these tests pin both halves separately: the list is
 // wide (adaptv's own dependencies first, then everything the app names), and
 // `carriesNativeCode` is narrow (a `capacitor` field AND a platform tree).
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import {
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
@@ -26,7 +32,9 @@ afterEach(() => {
 })
 
 function tempDir(): string {
-  const dir = mkdtempSync(path.join(tmpdir(), "adaptv-plugins-"))
+  const dir = mkdtempSync(
+    path.join(realpathSync(tmpdir()), "adaptv-plugins-"),
+  )
   dirs.push(dir)
   return dir
 }

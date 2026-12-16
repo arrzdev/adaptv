@@ -12,6 +12,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from "node:fs"
@@ -117,7 +118,7 @@ describe("a plugin whose exports map leaves out ./package.json", () => {
   const SEALED = "@vendor/sealed"
   let root
   beforeAll(() => {
-    root = mkdtempSync(path.join(tmpdir(), "adaptv-sealed-"))
+    root = mkdtempSync(path.join(realpathSync(tmpdir()), "adaptv-sealed-"))
     writeFileSync(
       path.join(root, "package.json"),
       JSON.stringify({ dependencies: { [SEALED]: "1.0.0" } }),
