@@ -1,0 +1,44 @@
+name: Fresh install
+
+# What `create-adaptv` writes and `examples/basic`, installed with no lockfile and built for the
+# web (.github/fresh-install/install.sh). Daily, because an upstream release breaks it with no
+# commit here to run the gate on. GitHub runs a schedule from the default branch only. Also on
+# demand, and on a PR that changes what a new app is made of. Never a required check.
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/fresh-install.yml
+      - .github/fresh-install/**
+      - packages/create-adaptv/**
+      - examples/basic/**
+      - patches/**
+      - package.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fresh-install-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 1
+
+jobs:
+  fresh-install:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Install and build from nothing
+        run: bash .github/fresh-install/install.sh
