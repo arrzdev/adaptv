@@ -213,6 +213,26 @@ describe("the copies it keeps of the framework", () => {
       )
   })
 
+  //a patch is written for one version and pnpm fails the install when nothing resolves to
+  //it (ERR_PNPM_UNUSED_PATCH). A direct dependency is pinned by the framework; anything
+  //below it drifts on the next upstream release unless the app pins it.
+  it("pins every patched package, so a newer release cannot leave a patch unused", () => {
+    const yaml = readFileSync(
+      join(TEMPLATE, "pnpm-workspace.yaml"),
+      "utf8",
+    )
+    const overrides =
+      yaml.split(/^overrides:\n/m)[1]?.split(/^\S/m)[0] ?? ""
+    const keys = [...yaml.matchAll(/^ {2}'(.+)@([^@']+)': patches\//gm)]
+    expect(keys.length).toBeGreaterThan(0)
+    for (const [, name, version] of keys) {
+      if (rootPkg.dependencies[name] === version) continue
+      expect(overrides.split("\n"), name).toContain(
+        `  ${name}: ${version}`,
+      )
+    }
+  })
+
   it("prints the CLI's glyphs", () => {
     expect(GLYPH).toEqual({ ok: CLI_GLYPH.ok, fail: CLI_GLYPH.fail })
   })

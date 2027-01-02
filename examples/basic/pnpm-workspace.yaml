@@ -3,6 +3,10 @@
 allowBuilds:
   esbuild: true
   sharp: false
+# @capacitor/cli asks for `native-run ^2.0.3`, and the patch below is written for 2.0.3. Without
+# this, a newer release is installed and pnpm stops the install: ERR_PNPM_UNUSED_PATCH.
+overrides:
+  native-run: 2.0.3
 # adaptv's dependency patches. pnpm applies `patchedDependencies` only from the root of
 # the project it installs, so a package cannot bring its own: the app carries them in
 # `patches/`. They change how native builds and over-the-air updates behave. When you
