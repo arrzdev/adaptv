@@ -35,7 +35,7 @@ my-app/
   adaptv.config.ts            flat: appId, name, description, themeColor, styles, router
   package.json                doctor · dev · preview · build, on the real CLI surface
   patches/                    adaptv's dependency patches, copied from the framework
-  pnpm-workspace.yaml         allowBuilds for esbuild and sharp; patchedDependencies → patches/
+  pnpm-workspace.yaml         allowBuilds, overrides, patchedDependencies → patches/
   src/routing/config.ts       rootRoute([index(...)])
   src/routing/pages/home.page.tsx   one route, rooted in a View
   src/styles/main.css         the layer order, tailwindcss, adaptv's tailwind.css
@@ -75,6 +75,11 @@ Three details are there because the framework expects them:
   installs ([`patches.md §2`](patches.md)), so the app declares them from its own copy. The template's
   copy is the framework's `patches/`, held byte for byte by `create.test.mjs`. Bumping a patch means
   copying it here too.
+- **An override for a patched package adaptv does not pin.** `native-run` comes in through
+  `@capacitor/cli`, as `^2.0.3`, and its patch is written for one version. The app pins that version
+  in `overrides`, or the next upstream release stops `pnpm install` with `ERR_PNPM_UNUSED_PATCH`.
+  The failure comes from outside the repository, so `.github/workflows/fresh-install.yml` installs a
+  created app and the example with no lockfile, every day.
 
 The app's `adaptv` dependency is the framework's version (`ADAPTV_VERSION`). Its peers are
 pinned to the versions the framework pins; `tailwindcss` and `@tailwindcss/vite` are the template's

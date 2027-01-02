@@ -43,6 +43,10 @@ API.
 
 ### Fixed
 
+- **A new app installs again.** `pnpm install` stopped with `ERR_PNPM_UNUSED_PATCH` once
+  `native-run` 2.1.0 was out. An existing app must add `overrides` with `native-run: 2.0.3` to its
+  `pnpm-workspace.yaml`.
+
 - **A `Swipeable` row swiped by its text keeps hold of the gesture.** A touch that began on the
   row's content (its label, not the bare row) let go of the shared gesture arbiter as soon as the
   row locked horizontal. The scroll was no longer held still under the swipe, and turning `enabled`

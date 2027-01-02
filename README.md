@@ -198,8 +198,8 @@ pnpm 11.1.1, so a newer global pnpm switches to that version for this app.
 >
 > An app you set up by hand needs the files before its first `pnpm install`, because pnpm fails
 > with `Patch file not found` for any file the block lists that does not exist yet. Take them from
-> the tarball rather than from `node_modules`, then copy the `patchedDependencies` block from
-> [`examples/basic/pnpm-workspace.yaml`](examples/basic/pnpm-workspace.yaml):
+> the tarball rather than from `node_modules`, then copy the `overrides` and `patchedDependencies`
+> blocks from [`examples/basic/pnpm-workspace.yaml`](examples/basic/pnpm-workspace.yaml):
 >
 > ```bash
 > tar -xzf adaptv-0.1.0-alpha.1.tgz --strip-components=1 package/patches   # writes ./patches/
