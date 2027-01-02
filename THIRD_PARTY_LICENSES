@@ -3,7 +3,7 @@ Third-party notices for adaptv
 
 adaptv studies and, in places, ports logic from other open-source projects. This file carries the
 required notices. Per-file provenance comments (a pinned-SHA permalink plus a `Why:` line) are the
-convention — see docs/PRIOR-ART.md §0.
+convention — see docs/decisions/prior-art.md §0.
 
 None of the projects below are runtime dependencies of adaptv. They are listed because adaptv's source
 either ports their logic or derives tuning constants and techniques from it.
@@ -46,7 +46,10 @@ SOFTWARE.
 Ionic Framework — https://github.com/ionic-team/ionic-framework
 -------------------------------------------------------------------------------
 
-Used by: (pending — see docs/PRIOR-ART.md for the ranked port list)
+Used by: src/hooks/use-gesture-engine.ts (the press-feedback delays of `tap-click`)
+         src/capabilities/gesture-controller.ts (the gesture arbitration model)
+
+The ranked list of what is ported and what is only studied: docs/decisions/prior-art.md
 
 Reference commit for all ports: 6251eb85db0e5b43b9e09604248dc8451e1664c0 (@ionic/core v8.8.14)
 
