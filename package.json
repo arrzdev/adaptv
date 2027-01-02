@@ -122,7 +122,7 @@
     "motion": "12.35.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "vite": "8.1.6"
+    "vite": "8.1.7"
   },
   "dependencies": {
     "@capacitor/android": "8.4.3",
@@ -187,7 +187,7 @@
     "tsdown": "0.22.12",
     "typescript": "5.9.3",
     "typescript-7": "npm:typescript@7.0.2",
-    "vite": "8.1.6",
+    "vite": "8.1.7",
     "vitest": "4.1.12"
   },
   "files": [

@@ -9,6 +9,11 @@ API.
 
 ### Changed
 
+- **adaptv and a created app use Vite 8.1.7.** It was 8.1.6, which lets an HTTP request run code on a
+  development server reachable from the network, as `adaptv dev --host` makes it
+  (GHSA-p4f5-76q4-ffq7). The peer dependency is pinned, so an existing app must set `vite` to `8.1.7`
+  in its `package.json`.
+
 - **adaptv needs Node 22.15 or newer.** It was 22.12. This breaks Node 22.12 to 22.14: adaptv now
   edits two of its dependencies in memory as Node loads them, with `module.registerHooks`, which
   arrived in 22.15.
